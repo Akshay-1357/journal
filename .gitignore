@@ -1,0 +1,9 @@
+.vercel
+.env*
+node_modules/
+vercel-public/
+*.zip
+*.log
+*.mp3
+*.oga
+telegram-journal/config.json

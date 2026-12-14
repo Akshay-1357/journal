@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Journal</title>
+<link rel="stylesheet" href="style.css">
+<script src="journal.js" defer></script>
+</head>
+<body>
+<canvas id="landscape" aria-hidden="true"></canvas>
+<header>
+  <h1><span data-icon="book"></span>My Journal</h1>
+  <button id="chatToggle" aria-label="Telegram demo" data-icon="plane"></button>
+  <button id="theme" aria-label="Toggle theme"></button>
+</header>
+<main>
+  <section id="journal">
+    <section class="paper" id="calendar">
+      <div class="row">
+        <h2 id="month" aria-live="polite"></h2>
+        <button id="today">Today</button>
+        <button id="prev" aria-label="Previous month" data-icon="left"></button>
+        <button id="next" aria-label="Next month" data-icon="right"></button>
+      </div>
+      <div id="grid"></div>
+      <div class="row" id="archiveBar" hidden>
+        <small id="archiveCount"></small>
+        <button id="archiveJump">Browse archive</button>
+      </div>
+    </section>
+    <button id="back"><span data-icon="left"></span>Calendar</button>
+    <div class="row" id="dayTitle"><h2 id="date"></h2><button id="expand">Day view <span data-icon="expand"></span></button></div>
+    <div id="entries"></div>
+  </section>
+  <aside id="bot" class="paper">
+    <div class="row botHeader">
+      <span class="avatar" data-icon="plane"></span>
+      <div><strong>Journal Bot</strong><small>Telegram preview</small></div>
+      <button id="closeChat" aria-label="Close preview" data-icon="x"></button>
+    </div>
+    <div class="chat">
+      <div id="messages" aria-live="polite"></div>
+      <button id="open"><span data-icon="book"></span>Open Journal</button>
+    </div>
+    <form id="composer">
+      <input id="message" aria-label="Message" placeholder="Message" maxlength="3000" autocomplete="off">
+      <button id="send" aria-label="Send sample voice note" data-icon="mic"></button>
+    </form>
+    <div id="hint">Tap the mic to send a sample voice note.</div>
+  </aside>
+</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

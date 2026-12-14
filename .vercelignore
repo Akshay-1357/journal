@@ -1,0 +1,10 @@
+.git
+.vercel
+.env*
+*.zip
+vercel-public
+telegram-journal
+vercel-import.cjs
+vercel-cutover.cjs
+archive.cjs
+server.cjs

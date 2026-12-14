@@ -1,0 +1,10 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "vercel-public",
+  "rewrites": [
+    { "source": "/telegram/session", "destination": "/api/journal?route=session" },
+    { "source": "/:section(archive|telegram)/index.json", "destination": "/api/journal?route=:section-index" },
+    { "source": "/:section(archive|telegram)/audio/:id", "destination": "/api/journal?route=:section-audio&id=:id" }
+  ]
+}

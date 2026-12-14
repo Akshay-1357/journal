@@ -1,0 +1,11 @@
+{
+  "name": "telegram-journal-web",
+  "private": true,
+  "scripts": {
+    "build": "node vercel-build.cjs",
+    "import:journal": "node vercel-import.cjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.0"
+  }
+}
