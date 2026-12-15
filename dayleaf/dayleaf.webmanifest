@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Dayleaf",
-  "short_name": "Dayleaf",
+  "name": "Journal",
+  "short_name": "Journal",
   "description": "A private journal for thoughts and voice recordings.",
   "start_url": "./",
   "scope": "./",
