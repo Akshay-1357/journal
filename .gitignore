@@ -2,6 +2,7 @@
 .env*
 node_modules/
 vercel-public/
+/dayleaf/public/
 *.zip
 *.log
 *.mp3

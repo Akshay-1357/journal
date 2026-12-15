@@ -8,8 +8,16 @@ const { readConfig, readInbox } = require('./telegram-journal/bridge.cjs')
 const { miniAppAuth } = require('./mini-app.cjs')
 
 const assets = {
-  '/': ['index.html', 'text/html; charset=utf-8'],
-  '/index.html': ['index.html', 'text/html; charset=utf-8'],
+  '/': ['dayleaf/index.html', 'text/html; charset=utf-8'],
+  '/index.html': ['dayleaf/index.html', 'text/html; charset=utf-8'],
+  '/telegram.html': ['index.html', 'text/html; charset=utf-8'],
+  '/dayleaf.js': ['dayleaf/dayleaf.js', 'text/javascript; charset=utf-8'],
+  '/dayleaf.css': ['dayleaf/dayleaf.css', 'text/css; charset=utf-8'],
+  '/dayleaf-worker.js': ['dayleaf/dayleaf-worker.js', 'text/javascript; charset=utf-8'],
+  '/dayleaf.webmanifest': ['dayleaf/dayleaf.webmanifest', 'application/manifest+json'],
+  '/dayleaf-180.png': ['dayleaf/dayleaf-180.png', 'image/png'],
+  '/dayleaf-192.png': ['dayleaf/dayleaf-192.png', 'image/png'],
+  '/dayleaf-512.png': ['dayleaf/dayleaf-512.png', 'image/png'],
   '/journal.js': ['journal.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/doodles.svg': ['doodles.svg', 'image/svg+xml'],
@@ -119,7 +127,7 @@ async function start() {
         if (audio) return await sendFile(req, res, audio.file, audio.type)
       }
       if (Object.hasOwn(assets, url)) {
-        const [file, type] = assets[url]
+        const [file, type] = values.archive && ['/', '/index.html'].includes(url) ? assets['/telegram.html'] : assets[url]
         return await sendFile(req, res, path.join(__dirname, file), type)
       }
       res.writeHead(404).end()
